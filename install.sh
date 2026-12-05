@@ -86,6 +86,11 @@ if [[ "$SKIP_BREW" == false ]]; then
   success "Packages installed"
 fi
 
+# ── Folders ───────────────────────────────────────────────────────────────────
+
+header "Folders"
+bash "$DOTFILES/scripts/folders.sh"
+
 # ── Symlinks ──────────────────────────────────────────────────────────────────
 
 header "Symlinking configs"
