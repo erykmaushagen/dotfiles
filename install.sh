@@ -24,13 +24,15 @@ header()  { printf "\n${BOLD}── %s${RESET}\n" "$*"; }
 
 SKIP_BREW=false
 SKIP_MACOS=false
+SKIP_VSCODE=false
 
 for arg in "$@"; do
   case "$arg" in
-    --skip-brew)  SKIP_BREW=true ;;
-    --skip-macos) SKIP_MACOS=true ;;
+    --skip-brew)   SKIP_BREW=true ;;
+    --skip-macos)  SKIP_MACOS=true ;;
+    --skip-vscode) SKIP_VSCODE=true ;;
     --help | -h)
-      printf "Usage: %s [--skip-brew] [--skip-macos]\n" "$(basename "$0")"
+      printf "Usage: %s [--skip-brew] [--skip-macos] [--skip-vscode]\n" "$(basename "$0")"
       exit 0
       ;;
     *) error "Unknown flag: $arg" ;;
@@ -90,6 +92,34 @@ header "Symlinking configs"
 
 link "$DOTFILES/zsh/.zshrc"     "$HOME/.zshrc"
 link "$DOTFILES/git/.gitconfig" "$HOME/.gitconfig"
+
+# ── VS Code ───────────────────────────────────────────────────────────────────
+
+if [[ "$SKIP_VSCODE" == false ]]; then
+  header "VS Code"
+
+  if ! command -v code &>/dev/null; then
+    warn "code CLI not found — skipping VS Code setup"
+  else
+    link "$DOTFILES/vscode/settings.json" \
+      "$HOME/Library/Application Support/Code/User/settings.json"
+
+    info "Installing extensions..."
+    ext_count=0
+    ext_failed=0
+    while IFS= read -r ext || [[ -n "$ext" ]]; do
+      [[ -z "$ext" || "$ext" == \#* ]] && continue
+      if code --install-extension "$ext" &>/dev/null; then
+        (( ext_count++ )) || true
+      else
+        warn "Failed to install: $ext"
+        (( ext_failed++ )) || true
+      fi
+    done < "$DOTFILES/vscode/extensions.txt"
+    success "Extensions installed/verified ($ext_count)"
+    [[ $ext_failed -gt 0 ]] && warn "$ext_failed extension(s) failed"
+  fi
+fi
 
 # ── macOS defaults ────────────────────────────────────────────────────────────
 
