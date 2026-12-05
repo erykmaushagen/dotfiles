@@ -128,12 +128,12 @@ if [[ "$SKIP_MACOS" == false ]]; then
 
   if [[ "$(uname -s)" != "Darwin" ]]; then
     warn "Not macOS — skipping"
-  elif [[ -f "$DOTFILES/scripts/macos.sh" ]]; then
+  elif [[ -f "$DOTFILES/macos/defaults.sh" ]]; then
     info "Applying macOS system preferences..."
-    bash "$DOTFILES/scripts/macos.sh"
+    bash "$DOTFILES/macos/defaults.sh"
     success "macOS defaults applied"
   else
-    warn "scripts/macos.sh not found — skipping (create it to configure macOS defaults)"
+    warn "macos/defaults.sh not found — skipping (create it to configure macOS defaults)"
   fi
 fi
 
