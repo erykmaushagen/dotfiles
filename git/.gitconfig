@@ -1,0 +1,7 @@
+[user]
+	email = eryk.maushagen@tu-dortmund.de
+	name = erykmaushagen
+[core]
+	autocrlf = input
+[pull]
+	rebase = true
