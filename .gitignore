@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Backups created by install.sh when symlinking over existing files
+*.bak.*
+
+# Homebrew lock file (not needed in a dotfiles repo)
+Brewfile.lock.json
